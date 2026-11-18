@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "skydeityherbs:roucongrong"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:roucongrong_wrap",
+    "count": 4
+  },
+  "cookingtime": 200
+}

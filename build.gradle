@@ -1,0 +1,77 @@
+plugins {
+    id 'java-library'
+    id 'eclipse'
+    id 'idea'
+    id 'net.neoforged.moddev' version '1.0.17'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = 'SkydeityHerbs'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// ★ 前置：农夫乐事（Farmers Delight）1.21.1-1.3.4。
+//   第 332 批起「玄枢厨锅 / 玄枢炉灶」直接继承它的 CookingPotBlock(Entity) / StoveBlock(Entity)
+//   与界面组件，所以只需要**编译期**能看到它的类；jar 里不打包它的任何东西（compileOnly）。
+//   玩家侧靠 neoforge.mods.toml 里的 required 依赖声明，不装就进不去游戏。
+dependencies {
+    compileOnly files("${projectDir}/.none/FarmersDelight-1.21.1-1.3.4.jar")
+}
+
+// 源码里有中文注释与中文 lang 键，显式钉死 UTF-8（Windows 简中默认 GBK 会乱码）。
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.debug = true
+    options.debugOptions.debugLevel = 'source,lines'
+}
+
+// ★ 本模组**没有任何前置依赖**（不依赖神秘时代本体、不依赖 Curios / JEI / EMI）。
+//   配方全是原版 crafting_shaped，配方查看器原生就能显示，不需要适配代码。
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties + [project: project]
+    }
+}

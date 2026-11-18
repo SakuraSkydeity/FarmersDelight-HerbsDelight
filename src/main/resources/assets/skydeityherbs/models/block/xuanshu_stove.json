@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "skydeityherbs:block/xuanshu_stove_bottom",
+    "front": "skydeityherbs:block/xuanshu_stove_front",
+    "side": "skydeityherbs:block/xuanshu_stove_side",
+    "top": "skydeityherbs:block/xuanshu_stove_top"
+  }
+}

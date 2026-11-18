@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "skydeityherbs:lingzhi"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:lingzhi_wrap",
+    "count": 4
+  },
+  "cookingtime": 200
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "skydeityherbs:block/lucky_clover_bloom"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:danggui"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:danggui_sweet_berry_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}

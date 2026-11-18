@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''Standalone crops and food: eleven Chinese medicinal crops, their tier-1 fruits (plus dodder fruit) and tier-2 dishes (pies, wraps, a cookie). No prerequisites beyond NeoForge.
+Chinese display name (creative tab only): 玄枢农草乐事'''
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+# 第 332 批起的前置：玄枢厨锅 / 玄枢炉灶继承农夫乐事的方块实体与界面组件。
+[[dependencies.${mod_id}]]
+modId="farmersdelight"
+type="required"
+versionRange="[1.3.4,)"
+ordering="AFTER"
+side="BOTH"

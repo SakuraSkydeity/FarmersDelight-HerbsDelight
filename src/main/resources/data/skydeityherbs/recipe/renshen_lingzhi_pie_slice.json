@@ -1,0 +1,24 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:renshen"
+    },
+    {
+      "item": "skydeityherbs:lingzhi"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:renshen_lingzhi_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}

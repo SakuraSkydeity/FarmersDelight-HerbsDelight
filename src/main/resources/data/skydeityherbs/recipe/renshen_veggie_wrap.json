@@ -1,0 +1,24 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "skydeityherbs:renshen"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:renshen_veggie_wrap",
+    "count": 4
+  },
+  "cookingtime": 200
+}

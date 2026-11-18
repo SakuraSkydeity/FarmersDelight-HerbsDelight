@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "skydeityherbs:block/snow_lotus_stage0"
+  }
+}

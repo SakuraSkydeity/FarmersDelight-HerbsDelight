@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:yinyanghuo_leaf"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:yinyanghuo_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}

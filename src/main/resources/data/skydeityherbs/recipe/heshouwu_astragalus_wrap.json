@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "skydeityherbs:heshouwu"
+    },
+    {
+      "item": "skydeityherbs:astragalus"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:heshouwu_astragalus_wrap",
+    "count": 4
+  },
+  "cookingtime": 200
+}

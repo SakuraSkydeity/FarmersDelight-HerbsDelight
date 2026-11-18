@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:fox_star_flower"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:fox_star_flower_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}
