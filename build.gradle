@@ -42,7 +42,7 @@ neoForge {
 //   与界面组件，所以只需要**编译期**能看到它的类；jar 里不打包它的任何东西（compileOnly）。
 //   玩家侧靠 neoforge.mods.toml 里的 required 依赖声明，不装就进不去游戏。
 dependencies {
-    compileOnly files("${projectDir}/.none/FarmersDelight-1.21.1-1.3.4.jar")
+    compileOnly files("${projectDir}/deps/FarmersDelight-1.21.1-1.3.4.jar")
 }
 
 // 源码里有中文注释与中文 lang 键，显式钉死 UTF-8（Windows 简中默认 GBK 会乱码）。

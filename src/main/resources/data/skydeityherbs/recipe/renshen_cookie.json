@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.25,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:cookie"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:renshen"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:renshen_cookie",
+    "count": 4
+  },
+  "cookingtime": 150
+}

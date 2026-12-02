@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "skydeityherbs:block/wutou_fuzi_stage0"
+  }
+}

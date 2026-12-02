@@ -1,0 +1,24 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "skydeityherbs:renshen"
+    },
+    {
+      "item": "skydeityherbs:goji"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:ginseng_goji_wrap",
+    "count": 4
+  },
+  "cookingtime": 200
+}

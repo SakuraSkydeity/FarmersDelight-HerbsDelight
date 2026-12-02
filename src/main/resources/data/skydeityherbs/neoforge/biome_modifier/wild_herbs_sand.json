@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:beach",
+    "#minecraft:is_badlands"
+  ],
+  "features": [
+    "skydeityherbs:wild_herbs_sand"
+  ],
+  "step": "vegetal_decoration"
+}

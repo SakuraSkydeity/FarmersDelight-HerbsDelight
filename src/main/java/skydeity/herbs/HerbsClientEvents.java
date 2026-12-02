@@ -13,7 +13,7 @@ import skydeity.herbs.kitchen.client.XuanShuCookingPotScreen;
 import vectorwing.farmersdelight.client.renderer.DefaultStoveRenderer;
 
 /**
- * 客户端：13 个作物类方块的 cutout 渲染层 + 厨房设备的界面与渲染器。
+ * 客户端：作物 / 小树 / 高树丛的 cutout 渲染层 + 厨房设备的界面与渲染器。
  *
  * <p>★ 自定义 {@code CropBlock} 不在原版「哪些方块用 cutout」的名单里，默认按 {@code solid}
  * 渲染，{@code block/crop} 贴图的透明像素会被画成不透明黑面 —— 表现为植株背后一大块黑色。
@@ -39,6 +39,18 @@ public final class HerbsClientEvents {
             cutout(HerbsBlocks.HESHOUWU_CROP.get());
             cutout(HerbsBlocks.ROUCONGRONG_CROP.get());
             cutout(HerbsBlocks.SNOW_LOTUS_CROP.get());
+            cutout(HerbsBlocks.GOJI_TREE.get());
+            cutout(HerbsBlocks.CRANBERRY_CROP.get());
+            cutout(HerbsBlocks.QILINJIE_CROP.get());
+            cutout(HerbsBlocks.TUSIZI_CROP.get());
+            cutout(HerbsBlocks.TALL_THICKET.get());
+            cutout(HerbsBlocks.BAIZHU_CROP.get());
+            cutout(HerbsBlocks.ZISU_BUSH.get());
+            cutout(HerbsBlocks.JIXUETENG_CROP.get());
+            cutout(HerbsBlocks.WUTOU_FUZI_CROP.get());
+            cutout(HerbsBlocks.FULING_CROP.get());
+            // 第 49 批：晒网的网面带透明洞，不登记 cutout 会画成黑块
+            cutout(HerbsBlocks.XUANSHU_DRYING_RACK.get());
         });
     }
 
@@ -46,6 +58,16 @@ public final class HerbsClientEvents {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(XuanShuCookingPotMenu.TYPE.get(), XuanShuCookingPotScreen::new);
+        event.register(skydeity.herbs.decoction.DecoctionPotMenu.TYPE.get(),
+                skydeity.herbs.kitchen.client.DecoctionPotScreen::new);
+        // 第 49 批：石臼 / 晒网共用同一个界面
+        event.register(skydeity.herbs.kitchen.ProcessingMenus.STONE_MORTAR.get(),
+                skydeity.herbs.kitchen.client.ProcessingScreen::new);
+        event.register(skydeity.herbs.kitchen.ProcessingMenus.DRYING_RACK.get(),
+                skydeity.herbs.kitchen.client.ProcessingScreen::new);
+        // 第 62 批：中药储物柜
+        event.register(skydeity.herbs.kitchen.HerbCabinetMenu.TYPE.get(),
+                skydeity.herbs.kitchen.client.HerbCabinetScreen::new);
     }
 
     /**

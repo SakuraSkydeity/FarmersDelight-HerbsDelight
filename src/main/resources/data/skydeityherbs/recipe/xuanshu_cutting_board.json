@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "farmersdelight:cutting_board"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "DAD",
+    "ABA",
+    "DAD"
+  ],
+  "result": {
+    "id": "skydeityherbs:xuanshu_cutting_board",
+    "count": 1
+  }
+}

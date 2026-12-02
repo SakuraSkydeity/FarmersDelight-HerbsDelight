@@ -1,0 +1,9 @@
+{
+  "parent": "skydeityherbs:block/goji_tree_base_mid",
+  "textures": {
+    "lower": "skydeityherbs:block/goji_tree_lower",
+    "top": "skydeityherbs:block/goji_tree_top",
+    "trunk": "skydeityherbs:block/goji_tree_trunk",
+    "upper": "skydeityherbs:block/goji_tree_upper"
+  }
+}

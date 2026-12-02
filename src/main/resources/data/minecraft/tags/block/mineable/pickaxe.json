@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "skydeityherbs:xuanshu_cooking_pot",
-    "skydeityherbs:xuanshu_stove"
+    "skydeityherbs:xuanshu_stove",
+    "skydeityherbs:decoction_pot",
+    "skydeityherbs:stone_mortar",
+    "skydeityherbs:xuanshu_drying_rack"
   ]
 }

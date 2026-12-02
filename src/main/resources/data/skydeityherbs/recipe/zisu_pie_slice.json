@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:zisu"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:zisu_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}

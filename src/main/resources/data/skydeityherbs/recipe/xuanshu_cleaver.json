@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "N": {
+      "item": "skydeityherbs:xuanshu_ingot"
+    },
+    "K": {
+      "item": "farmersdelight:netherite_knife"
+    }
+  },
+  "pattern": [
+    "ANA",
+    " N ",
+    " K "
+  ],
+  "result": {
+    "id": "skydeityherbs:xuanshu_cleaver",
+    "count": 1
+  }
+}

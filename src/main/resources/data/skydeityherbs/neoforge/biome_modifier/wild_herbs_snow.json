@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "#minecraft:is_snowy"
+  ],
+  "features": [
+    "skydeityherbs:wild_herbs_snow"
+  ],
+  "step": "vegetal_decoration"
+}

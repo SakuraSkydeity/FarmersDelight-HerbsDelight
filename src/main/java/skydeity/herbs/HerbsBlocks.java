@@ -11,9 +11,14 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import skydeity.herbs.kitchen.XuanShuCookingPotBlock;
 import skydeity.herbs.kitchen.XuanShuStoveBlock;
+import skydeity.herbs.kitchen.XuanshuCuttingBoardBlock;
+import skydeity.herbs.kitchen.StoneMortarBlock;
+import skydeity.herbs.kitchen.DryingRackBlock;
+import skydeity.herbs.decoction.DecoctionPotBlock;
 
 /**
- * 玄枢农草乐事的方块：11 个作物 + 2 个「长满就替换」的装饰方块 + 2 件厨房设备（厨锅 / 炉灶）。
+ * 玄枢农草乐事的方块（20 个）：13 个平铺作物 + 2 个「长满就替换」的装饰方块
+ * + 2 个木本作物（枸杞树 / 蔓越莓）+ 高树丛 + 2 件厨房设备（厨锅 / 炉灶）。
  *
  * <p>作物一律用 {@code BLOCKS.register} 而不是 {@code registerBlock} —— 它们<b>没有物品形态</b>，
  * 玩家手里拿的是种子（{@code ItemNameBlockItem}），右键种下去才出现方块。</p>
@@ -31,6 +36,18 @@ public final class HerbsBlocks {
                 .randomTicks()
                 .instabreak()
                 .sound(SoundType.CROP)
+                .pushReaction(PushReaction.DESTROY);
+    }
+
+    /** 木本作物共用属性：植物材质、无碰撞、随机刻生长、一碰就掉、草音效、不挡光。 */
+    private static BlockBehaviour.Properties treeProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .noCollission()
+                .noOcclusion()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS)
                 .pushReaction(PushReaction.DESTROY);
     }
 
@@ -112,6 +129,78 @@ public final class HerbsBlocks {
                     () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.ROUCONGRONG_SEEDS.get(),
                             null, 4));
 
+    /**
+     * 枸杞：{@code goji_tree} —— <b>一格</b>高的小灌木，3 个阶段（幼苗 / 成株 / 结果），
+     * 只能种在<b>沙子</b>上。
+     *
+     * <p>第 19 批从「两格高、5 阶段」压回一格三阶段：模型只在方块内部合成树冠，
+     * 树干压到底部，保证成熟时的红果贴在方块表面上看得见。</p>
+     */
+    public static final DeferredBlock<HerbsTreeBlock> GOJI_TREE =
+            BLOCKS.register("goji_tree",
+                    () -> new HerbsTreeBlock(treeProperties()));
+
+    /**
+     * 蔓越莓：{@code cranberry_crop} —— 平铺三阶段作物，贴图就是<b>以前枸杞那套生长图</b>
+     * （从素材包重新拷回，命名成 {@code cranberry_stage*}），种在沙子上。
+     */
+    public static final DeferredBlock<HerbsCropBlock> CRANBERRY_CROP =
+            BLOCKS.register("cranberry_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.CRANBERRY_SEEDS.get(),
+                            null, 4));
+
+    /** 麒麟竭：{@code groundType=1}，只种在<b>任意原木</b>上（藤本攀树）。 */
+    public static final DeferredBlock<HerbsCropBlock> QILINJIE_CROP =
+            BLOCKS.register("qilinjie_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.QILINJIE_SEEDS.get(),
+                            null, 1));
+
+    /** 菟丝子：耕地作物，但<b>贴着这一格的前后左右要有树叶</b>才长（不爬藤）。 */
+    public static final DeferredBlock<HerbsCuscutaBlock> TUSIZI_CROP =
+            BLOCKS.register("tusizi_crop",
+                    () -> new HerbsCuscutaBlock(cropProperties(), () -> HerbsItems.TUSIZI_SEEDS.get()));
+
+    // ------------------------------------------------------------------ 第 23 批：白术 / 紫苏 / 鸡血藤 / 乌头附子 / 茯苓
+
+    /** 白术：普通三阶段耕地作物，收获块根。 */
+    public static final DeferredBlock<HerbsCropBlock> BAIZHU_CROP =
+            BLOCKS.register("baizhu_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.BAIZHU_SEEDS.get()));
+
+    /** 紫苏：一格高、5 阶段的灌木（模型照水果乐事蓝莓灌木），种在耕地。 */
+    public static final DeferredBlock<HerbsBushBlock> ZISU_BUSH =
+            BLOCKS.register("zisu_bush",
+                    () -> new HerbsBushBlock(treeProperties()));
+
+    /** 鸡血藤：{@code groundType=1}，只种在<b>任意原木</b>上（木质藤本攀树）。 */
+    public static final DeferredBlock<HerbsCropBlock> JIXUETENG_CROP =
+            BLOCKS.register("jixueteng_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.JIXUETENG_SEEDS.get(),
+                            null, 1));
+
+    /** 乌头附子：普通三阶段耕地作物（根有毒）。 */
+    public static final DeferredBlock<HerbsCropBlock> WUTOU_FUZI_CROP =
+            BLOCKS.register("wutou_fuzi_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.WUTOU_FUZI_SEEDS.get()));
+
+    /** 茯苓：{@code groundType=1}，种在<b>原木</b>上（腐生菌，靠松木长苓）。 */
+    public static final DeferredBlock<HerbsCropBlock> FULING_CROP =
+            BLOCKS.register("fuling_crop",
+                    () -> new HerbsCropBlock(cropProperties(), () -> HerbsItems.FULING_SEEDS.get(),
+                            null, 1));
+
+    /** 高树丛：两格高的野生灌木，不带剪刀打掉随机掉种子（见 {@link TallThicketBlock}）。 */
+    public static final DeferredBlock<TallThicketBlock> TALL_THICKET =
+            BLOCKS.register("tall_thicket",
+                    () -> new TallThicketBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.PLANT)
+                            .replaceable()
+                            .noCollission()
+                            .instabreak()
+                            .sound(SoundType.GRASS)
+                            .offsetType(BlockBehaviour.OffsetType.XZ)
+                            .pushReaction(PushReaction.DESTROY)));
+
     /** 天山雪莲：{@code groundType=3}，只种在<b>雪块</b>上，耕地种不下去。 */
     public static final DeferredBlock<HerbsCropBlock> SNOW_LOTUS_CROP =
             BLOCKS.register("snow_lotus_crop",
@@ -142,6 +231,75 @@ public final class HerbsBlocks {
             BLOCKS.register("xuanshu_stove",
                     () -> new XuanShuStoveBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)
                             .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 13 : 0)));
+
+    /**
+     * 玄枢药砂锅（第 25 批）：熬中药用。
+     *
+     * <p>陶土锅身 + 盖，正下方必须是点着的玄枢炉灶；界面 2 行 × 3 列药格，
+     * 放什么药材就熬出什么中药杯（见 {@code skydeity.herbs.decoction}）。</p>
+     */
+    public static final DeferredBlock<DecoctionPotBlock> DECOCTION_POT =
+            BLOCKS.register("decoction_pot",
+                    () -> new DecoctionPotBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .strength(0.6F, 6.0F)
+                            .sound(SoundType.STONE)
+                            .noOcclusion()));
+
+    /**
+     * 石臼（第 49 批）：石墩 + 石窝 + 外挑窝口 + 一根木杵，右键开「2 行 × 3 列 → 箭头 → 产物」界面。
+     *
+     * <p>属性照抄砂锅那一档（石头音效、0.6 硬度），地图色用石头灰。</p>
+     */
+    public static final DeferredBlock<StoneMortarBlock> STONE_MORTAR =
+            BLOCKS.register("stone_mortar",
+                    () -> new StoneMortarBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.STONE)
+                            .strength(0.6F, 6.0F)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)
+                            .noOcclusion()));
+
+    /**
+     * 玄枢晒网（第 49 批）：四柱 + 方框 + 一张网面，东西摊在网上晒。
+     *
+     * <p>网面带透明洞，所以 {@code noOcclusion} + cutout（在 {@code HerbsClientEvents} 登记）。</p>
+     */
+    public static final DeferredBlock<DryingRackBlock> XUANSHU_DRYING_RACK =
+            BLOCKS.register("xuanshu_drying_rack",
+                    () -> new DryingRackBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOD)
+                            .strength(0.8F, 3.0F)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.WOOD)
+                            .noOcclusion()));
+
+    /**
+     * 玄枢砧板（第 36 批）：逻辑整块继承农夫乐事的砧板，只换贴图与配色。
+     *
+     * <p>方块实体复用农夫乐事那一个（在 {@code BlockEntityTypeAddBlocksEvent} 里登记），
+     * 所以所有砧板配方、物品摆件渲染、漏斗交互都直接继承。</p>
+     */
+    public static final DeferredBlock<XuanshuCuttingBoardBlock> XUANSHU_CUTTING_BOARD =
+            BLOCKS.register("xuanshu_cutting_board",
+                    () -> new XuanshuCuttingBoardBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOD)
+                            .strength(2.0F, 3.0F)
+                            .sound(SoundType.WOOD)
+                            .noOcclusion()));
+
+    /**
+     * 中药储物柜（第 62 批）：紫檀双开门药柜，装药材本体 / 炮制品 / 中药杯。
+     *
+     * <p>类型不限、每种最多 65536 个，界面 8×6 一页、翻页看后面的。
+     * 木制，用斧头拆最快（{@code mineable/axe}）。</p>
+     */
+    public static final DeferredBlock<skydeity.herbs.kitchen.HerbCabinetBlock> HERB_CABINET =
+            BLOCKS.register("herb_cabinet",
+                    () -> new skydeity.herbs.kitchen.HerbCabinetBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOD)
+                            .strength(2.0F, 3.0F)
+                            .sound(SoundType.WOOD)));
 
     private HerbsBlocks() {
     }

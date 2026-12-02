@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "skydeityherbs:block/tall_thicket_bottom"
+    },
+    "half=upper": {
+      "model": "skydeityherbs:block/tall_thicket_top"
+    }
+  }
+}

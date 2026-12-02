@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "skydeityherbs:block/decoction_pot"
+    },
+    "facing=east": {
+      "model": "skydeityherbs:block/decoction_pot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "skydeityherbs:block/decoction_pot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "skydeityherbs:block/decoction_pot",
+      "y": 270
+    }
+  }
+}

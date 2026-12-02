@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "AIA",
-    "B B",
+    "BSB",
     "BCB"
   ],
   "key": {
@@ -11,7 +11,10 @@
       "item": "minecraft:amethyst_shard"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "item": "skydeityherbs:xuanshu_ingot"
+    },
+    "S": {
+      "item": "farmersdelight:stove"
     },
     "B": {
       "item": "minecraft:bricks"

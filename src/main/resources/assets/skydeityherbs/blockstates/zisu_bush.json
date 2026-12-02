@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "skydeityherbs:block/zisu_bush_small"
+    },
+    "age=1": {
+      "model": "skydeityherbs:block/zisu_bush_small"
+    },
+    "age=2": {
+      "model": "skydeityherbs:block/zisu_bush"
+    },
+    "age=3": {
+      "model": "skydeityherbs:block/zisu_bush_flowers"
+    },
+    "age=4": {
+      "model": "skydeityherbs:block/zisu_bush_fruits"
+    }
+  }
+}

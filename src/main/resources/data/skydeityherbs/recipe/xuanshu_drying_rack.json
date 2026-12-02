@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "skydeityherbs:xuanshu_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "item": "skydeityherbs:xuanshu_cutting_board"
+    }
+  },
+  "pattern": [
+    "GIG",
+    "SCS",
+    "GIG"
+  ],
+  "result": {
+    "id": "skydeityherbs:xuanshu_drying_rack",
+    "count": 1
+  }
+}

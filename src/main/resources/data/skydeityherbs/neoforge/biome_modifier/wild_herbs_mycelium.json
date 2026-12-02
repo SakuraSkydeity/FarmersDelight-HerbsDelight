@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:mushroom_fields"
+  ],
+  "features": [
+    "skydeityherbs:wild_herbs_mycelium"
+  ],
+  "step": "vegetal_decoration"
+}

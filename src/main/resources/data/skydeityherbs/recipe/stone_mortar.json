@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "G": {
+      "item": "skydeityherbs:xuanshu_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:wooden_shovel"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "ISI",
+    "BGB"
+  ],
+  "result": {
+    "id": "skydeityherbs:stone_mortar",
+    "count": 1
+  }
+}

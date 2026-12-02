@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.25,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:cookie"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:goji"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:goji_cookie",
+    "count": 4
+  },
+  "cookingtime": 150
+}

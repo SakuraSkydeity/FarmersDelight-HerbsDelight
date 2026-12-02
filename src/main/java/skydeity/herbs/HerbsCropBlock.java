@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.core.BlockPos;
 
@@ -27,13 +28,17 @@ import java.util.function.Supplier;
  *   <li>{@code 1} 任意原木（{@code #minecraft:logs}）—— 灵芝；</li>
  *   <li>{@code 2} 灰化土或菌丝体 —— 人参（林下腐殖）；</li>
  *   <li>{@code 3} <b>雪块</b> —— 天山雪莲（耕地 / 泥土 / 草方块 / 细雪都不行）；</li>
- *   <li>{@code 4} <b>沙子</b>（{@code #minecraft:sand}，含红沙）—— 肉苁蓉（沙地寄生）。</li>
+ *   <li>{@code 4} <b>沙子</b>（{@code #minecraft:sand}，含红沙）—— 肉苁蓉（沙地寄生）/ 枸杞（耐旱耐盐碱）。</li>
  * </ul>
  *
  * <p>种子用 {@link Supplier} 延迟解析，避免方块注册期去取还没绑定的物品。
  * 成熟替换方块（火把花式）走 {@link #getStateForAge(int)}：四叶草变花块、淫羊藿变成株。</p>
+ *
+ * <p><b>野生成熟株</b>（72 批起）：世界生成会按各档野外地面（草方块 / 覆雪草方块 / 沙 / 菌丝）
+ * 撒「3~6 株连片、100% 成熟」的野生作物；{@link #canSurvive} 对<b>成熟株</b>放宽认这些地面，
+ * 手种的种子仍只能落在正式基质上。</p>
  */
-public final class HerbsCropBlock extends CropBlock {
+public class HerbsCropBlock extends CropBlock {
 
     private final Supplier<? extends ItemLike> seed;
 
@@ -102,8 +107,29 @@ public final class HerbsCropBlock extends CropBlock {
         return super.mayPlaceOn(state, level, pos);
     }
 
+    /**
+     * 野生成熟株的「野外落脚」放宽（第 72 批世界生成用）：
+     * 按野外基质档给出对应地面 —— 耕地 / 原木作物长在草方块上，雪莲长在覆雪草方块或雪面，
+     * 沙地作物本就认沙，人参长在菌丝上。<b>只有长成熟（age 达上限）的株才算</b>，
+     * 手种的种子（age 0）仍然只能落在正式基质上，玩法不受影响。
+     */
+    private boolean wildGround(BlockState below) {
+        return switch (this.groundType) {
+            case 0, 1 -> below.is(Blocks.GRASS_BLOCK);
+            case 2 -> below.is(Blocks.MYCELIUM);
+            case 3 -> below.is(Blocks.SNOW_BLOCK)
+                    || below.is(Blocks.SNOW)
+                    || (below.is(Blocks.GRASS_BLOCK) && below.getValue(BlockStateProperties.SNOWY));
+            case 4 -> below.is(BlockTags.SAND);
+            default -> false;
+        };
+    }
+
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        if (this.getAge(state) >= this.getMaxAge() && this.wildGround(level.getBlockState(pos.below()))) {
+            return true;
+        }
         if (this.groundType != 0) {
             return this.isGround(level.getBlockState(pos.below()));
         }

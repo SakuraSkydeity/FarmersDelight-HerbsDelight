@@ -8,6 +8,9 @@ import org.slf4j.Logger;
 import skydeity.herbs.effect.HerbsEffects;
 import skydeity.herbs.kitchen.HerbsBlockEntities;
 import skydeity.herbs.kitchen.XuanShuCookingPotMenu;
+import skydeity.herbs.decoction.DecoctionPotMenu;
+import skydeity.herbs.decoction.HerbBrewing;
+import skydeity.herbs.decoction.HerbsDecoctionComponents;
 
 /**
  * 玄枢农草乐事（SkydeityHerbs）—— 从「神秘时代：玄枢学」里整块搬出来的作物与食物。
@@ -22,7 +25,8 @@ import skydeity.herbs.kitchen.XuanShuCookingPotMenu;
  * <ol>
  *   <li>{@link HerbsBlocks} 先注册（物品里的种子要引用方块）；</li>
  *   <li>{@link HerbsItems} 33 件；</li>
- *   <li>{@link HerbsEffects} 两个状态（合欢·欣悦柔心 / 断肠·蚀骨，第 8 批）；</li>
+ *   <li>{@link HerbsEffects} 四个状态（合欢·欣悦柔心 / 断肠·蚀骨 / 归魂返生 / 羁绊归心，
+ *       第 8 批建两个、第 10 批加一个、第 45 批加一个）；</li>
  *   <li>厨房设备：{@link HerbsBlockEntities} 两个方块实体类型 + {@link XuanShuCookingPotMenu} 菜单类型
  *       （第 3 批，两个方块实体都是农夫乐事的子类）；</li>
  *   <li>{@link HerbsCreativeTabs} 单个「玄枢农草乐事」页签。</li>
@@ -43,8 +47,34 @@ public class SkydeityHerbs {
         HerbsEffects.EFFECTS.register(modEventBus);
         HerbsBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         XuanShuCookingPotMenu.MENUS.register(modEventBus);
+        skydeity.herbs.kitchen.ProcessingMenus.MENUS.register(modEventBus);
+        HerbsDecoctionComponents.COMPONENTS.register(modEventBus);
+        skydeity.herbs.kitchen.HerbsProcessingComponents.COMPONENTS.register(modEventBus);
+        DecoctionPotMenu.MENUS.register(modEventBus);
+        skydeity.herbs.kitchen.HerbCabinetMenu.MENUS.register(modEventBus);
         HerbsCreativeTabs.TABS.register(modEventBus);
 
+        // 药材总表（第 25 批）：只建表、只存 supplier，注册表还没好也没关系
+        HerbBrewing.bootstrap();
+
         modEventBus.addListener(HerbsBlockEntities::registerCapabilities);
+        // 玄枢砧板挂进农夫乐事砧板的方块实体类型（第 36 批）
+        modEventBus.addListener(SkydeityHerbs::addCuttingBoardValidBlocks);
+    }
+
+    /**
+     * 把玄枢砧板登记进农夫乐事的砧板方块实体类型。
+     *
+     * <p>我们的砧板是 {@code CuttingBoardBlock} 的子类、方块实体直接用农夫乐事那一个，
+     * 所以只需要把方块塞进它的 {@code validBlocks} —— 渲染器（摆在上面的物品）、
+     * 漏斗交互、配方查询全都自动继承，不用再写一份。</p>
+     *
+     * <p>事件在所有注册表填完之后才派发（{@code GameData#postRegisterEvents}），
+     * 所以这里 {@code .get()} 取延迟注册项是安全的。</p>
+     */
+    private static void addCuttingBoardValidBlocks(
+            net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent event) {
+        event.modify(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CUTTING_BOARD.get(),
+                HerbsBlocks.XUANSHU_CUTTING_BOARD.get());
     }
 }

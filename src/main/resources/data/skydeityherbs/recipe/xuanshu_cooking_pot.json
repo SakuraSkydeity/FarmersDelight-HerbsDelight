@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "ASA",
-    "IWI",
+    "IPI",
     "III"
   ],
   "key": {
@@ -14,10 +14,10 @@
       "item": "minecraft:wooden_shovel"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "item": "skydeityherbs:xuanshu_ingot"
     },
-    "W": {
-      "tag": "c:buckets/water"
+    "P": {
+      "item": "farmersdelight:cooking_pot"
     }
   },
   "result": {

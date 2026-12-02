@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "skydeityherbs:block/tall_thicket_top"
+  }
+}

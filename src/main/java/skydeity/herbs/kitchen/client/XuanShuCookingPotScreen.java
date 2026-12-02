@@ -57,6 +57,9 @@ public class XuanShuCookingPotScreen extends AbstractContainerScreen<XuanShuCook
     private static final Rectangle PROGRESS_ARROW = new Rectangle(89, 25, 24, 17);
 
     private final CookingPotRecipeBookComponent recipeBookComponent = new CookingPotRecipeBookComponent();
+
+    /** 左缘的六面传输配置面板（第 52 批）。 */
+    private final IoConfigPanel ioPanel = new IoConfigPanel(this.menu);
     private boolean widthTooNarrow;
 
     public XuanShuCookingPotScreen(XuanShuCookingPotMenu menu, Inventory inventory, Component title) {
@@ -163,6 +166,8 @@ public class XuanShuCookingPotScreen extends AbstractContainerScreen<XuanShuCook
         GuiPaint.progressArrow(gui, x + PROGRESS_ARROW.x, y + PROGRESS_ARROW.y,
                 PROGRESS_ARROW.width, PROGRESS_ARROW.height,
                 this.menu.getCookProgressionScaled() / (float) PROGRESS_ARROW.width);
+
+        this.ioPanel.render(gui, this.font, x, y);
     }
 
     @Override
@@ -173,6 +178,9 @@ public class XuanShuCookingPotScreen extends AbstractContainerScreen<XuanShuCook
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int buttonId) {
+        if (this.ioPanel.mouseClicked(mouseX, mouseY, buttonId, this.minecraft, this.leftPos, this.topPos)) {
+            return true;
+        }
         if (this.recipeBookComponent.mouseClicked(mouseX, mouseY, buttonId)) {
             this.setFocused(this.recipeBookComponent);
             return true;

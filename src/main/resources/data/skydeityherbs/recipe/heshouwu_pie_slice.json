@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.5,
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "skydeityherbs:heshouwu"
+    }
+  ],
+  "result": {
+    "id": "skydeityherbs:heshouwu_pie_slice",
+    "count": 4
+  },
+  "cookingtime": 300
+}

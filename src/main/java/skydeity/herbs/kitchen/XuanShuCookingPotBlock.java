@@ -51,6 +51,6 @@ public class XuanShuCookingPotBlock extends CookingPotBlock {
                     CookingPotBlockEntity::animationTick);
         }
         return createTickerHelper(blockEntityType, HerbsBlockEntities.COOKING_POT.get(),
-                CookingPotBlockEntity::cookingTick);
+                XuanShuCookingPotBlockEntity::cookingTick);
     }
 }

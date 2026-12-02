@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "skydeityherbs:xuanshu_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "PXP",
+    "PCP",
+    "PXP"
+  ],
+  "result": {
+    "id": "skydeityherbs:herb_cabinet",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "skydeityherbs:block/zisu_bush_base_small",
+  "textures": {
+    "cross": "skydeityherbs:block/zisu_bush_small_cross",
+    "face": "skydeityherbs:block/zisu_bush_small_face"
+  }
+}

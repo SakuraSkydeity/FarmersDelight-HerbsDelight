@@ -7,8 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-description='''Standalone crops and food: eleven Chinese medicinal crops, their tier-1 fruits (plus dodder fruit) and tier-2 dishes (pies, wraps, a cookie). No prerequisites beyond NeoForge.
-Chinese display name (creative tab only): 玄枢农草乐事'''
+description='''Standalone crops and food: Chinese medicinal herbs, their fruit and cooked dishes (pies, wraps, cookies). Requires FarmersDelight.'''
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

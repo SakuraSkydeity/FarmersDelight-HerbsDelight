@@ -61,6 +61,9 @@ def check_models():
             ns, tp = val.split(":", 1)
             cands = [os.path.join(ASSETS, "textures", tp + ".png"),
                      os.path.join(ROOT, "src/main/resources/assets", ns,
+                                  "textures", tp + ".png"),
+                     # 复用农夫乐事贴图（第 68 批起砧板 / 菜刀直接指向 farmersdelight: 命名空间）
+                     os.path.join(ROOT, ".none/FarmersDelight/src/main/resources/assets", ns,
                                   "textures", tp + ".png")]
             if not any(os.path.exists(c) for c in cands):
                 err("模型 %s 的贴图 #%s 不存在: %s" % (rel, key, val))
@@ -85,6 +88,8 @@ def check_models():
                     ns, tp = ref.split(":", 1)
                     for c in (os.path.join(ASSETS, "textures", tp + ".png"),
                               os.path.join(ROOT, "src/main/resources/assets", ns,
+                                           "textures", tp + ".png"),
+                              os.path.join(ROOT, ".none/FarmersDelight/src/main/resources/assets", ns,
                                            "textures", tp + ".png")):
                         if os.path.exists(c):
                             limit = max(Image.open(c).size)
